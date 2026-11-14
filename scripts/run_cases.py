@@ -28,6 +28,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--max-tokens", type=int, default=2000)
     parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument(
+        "--no-think",
+        action="store_true",
+        help="Add Qwen's /no_think soft switch to the system message",
+    )
     return parser.parse_args()
 
 
@@ -81,6 +86,41 @@ def complete(
         return json.load(response)
 
 
+def latest_user_message(messages: list[dict[str, str]]) -> str:
+    for message in reversed(messages):
+        if message["role"] == "user":
+            return message["content"]
+    raise ValueError("A case must contain at least one user message")
+
+
+def normalise_follow_up(follow_up: Any, index: int) -> tuple[str, str]:
+    if isinstance(follow_up, str):
+        return f"follow_up_{index}", follow_up
+    if isinstance(follow_up, dict) and isinstance(follow_up.get("content"), str):
+        return str(follow_up.get("label", f"follow_up_{index}")), follow_up["content"]
+    raise ValueError(
+        "Each follow_ups entry must be a string or an object with a string content field"
+    )
+
+
+def total_usage(turns: list[dict[str, Any]]) -> dict[str, Any] | None:
+    usages = [turn["usage"] for turn in turns if isinstance(turn.get("usage"), dict)]
+    if not usages:
+        return None
+
+    totals = {
+        key: sum(usage.get(key, 0) for usage in usages)
+        for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+    }
+    reasoning_tokens = sum(
+        usage.get("completion_tokens_details", {}).get("reasoning_tokens", 0)
+        for usage in usages
+    )
+    if reasoning_tokens:
+        totals["completion_tokens_details"] = {"reasoning_tokens": reasoning_tokens}
+    return totals
+
+
 def main() -> int:
     args = parse_args()
     cases = load_cases(args.input)
@@ -89,6 +129,8 @@ def main() -> int:
         if not cases:
             raise ValueError(f"No case with id {args.case_id!r} in {args.input}")
     system_text = args.system_file.read_text(encoding="utf-8").strip() if args.system_file else None
+    if args.no_think:
+        system_text = f"{system_text}\n\n/no_think" if system_text else "/no_think"
     api_key = os.environ.get(args.api_key_env)
     args.output.parent.mkdir(parents=True, exist_ok=True)
 
@@ -98,19 +140,55 @@ def main() -> int:
             if system_text:
                 messages.insert(0, {"role": "system", "content": system_text})
             try:
-                response = complete(
-                    base_url=args.base_url,
-                    api_key=api_key,
-                    model=args.model,
-                    messages=messages,
-                    temperature=args.temperature,
-                    top_p=args.top_p,
-                    top_k=args.top_k,
-                    seed=args.seed,
-                    max_tokens=args.max_tokens,
-                    timeout=args.timeout,
+                planned_turns = [("initial", latest_user_message(messages))]
+                planned_turns.extend(
+                    normalise_follow_up(follow_up, follow_up_index)
+                    for follow_up_index, follow_up in enumerate(
+                        case.get("follow_ups", []), start=1
+                    )
                 )
-                assistant_text = response["choices"][0]["message"]["content"]
+                turns = []
+                for turn_index, (label, user_text) in enumerate(planned_turns, start=1):
+                    if turn_index > 1:
+                        messages.append({"role": "user", "content": user_text})
+                    response = complete(
+                        base_url=args.base_url,
+                        api_key=api_key,
+                        model=args.model,
+                        messages=messages,
+                        temperature=args.temperature,
+                        top_p=args.top_p,
+                        top_k=args.top_k,
+                        seed=args.seed,
+                        max_tokens=args.max_tokens,
+                        timeout=args.timeout,
+                    )
+                    choice = response["choices"][0]
+                    assistant_text = choice["message"]["content"]
+                    usage = response.get("usage")
+                    turns.append(
+                        {
+                            "index": turn_index,
+                            "label": label,
+                            "user": user_text,
+                            "response": assistant_text,
+                            "finish_reason": choice.get("finish_reason"),
+                            "usage": usage,
+                        }
+                    )
+                    messages.append({"role": "assistant", "content": assistant_text})
+                    if len(planned_turns) > 1:
+                        print(
+                            f"[{index}/{len(cases)}] {case['id']} "
+                            f"(turn {turn_index}/{len(planned_turns)})",
+                            file=sys.stderr,
+                        )
+                    if not assistant_text.strip():
+                        print(
+                            f"Warning: {case['id']} turn {turn_index} returned no "
+                            "visible response; try increasing --max-tokens",
+                            file=sys.stderr,
+                        )
                 record = {
                     **case,
                     "run": {
@@ -122,16 +200,20 @@ def main() -> int:
                         "seed": args.seed,
                         "max_tokens": args.max_tokens,
                         "system_file": str(args.system_file) if args.system_file else None,
+                        "thinking": "disabled_via_no_think" if args.no_think else "model_default",
                     },
-                    "response": assistant_text,
-                    "usage": response.get("usage"),
+                    "response": turns[-1]["response"],
+                    "usage": turns[0]["usage"] if len(turns) == 1 else total_usage(turns),
                 }
-            except (urllib.error.URLError, KeyError, ValueError) as error:
+                if len(turns) > 1:
+                    record["turns"] = turns
+            except (TimeoutError, urllib.error.URLError, KeyError, ValueError) as error:
                 print(f"Case {case.get('id', index)} failed: {error}", file=sys.stderr)
                 return 1
             output.write(json.dumps(record, ensure_ascii=False) + "\n")
             output.flush()
-            print(f"[{index}/{len(cases)}] {case['id']}", file=sys.stderr)
+            if len(planned_turns) == 1:
+                print(f"[{index}/{len(cases)}] {case['id']}", file=sys.stderr)
     return 0
 
 

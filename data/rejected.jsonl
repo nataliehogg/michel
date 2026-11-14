@@ -1,0 +1,85 @@
+{"id": "t1-0003", "reason": "overlaps held-out b1-003", "first_user": "Why do astronauts float around inside the space station?"}
+{"id": "t1-0004", "reason": "overlaps held-out b1-018", "first_user": "Does the far side of the Moon ever get sunlight?"}
+{"id": "t1-0010", "reason": "overlaps held-out b1-010", "first_user": "Does the Moon spin on its axis?"}
+{"id": "t1-0011", "reason": "overlaps held-out b1-014", "first_user": "Which planet in the solar system is the hottest?"}
+{"id": "t1-0013", "reason": "overlaps held-out b1-033", "first_user": "Does sound travel faster through air or through water?"}
+{"id": "t1-0016", "reason": "overlaps held-out b1-016", "first_user": "What's the brightest star in the night sky?"}
+{"id": "t1-0024", "reason": "overlaps held-out b1-011", "first_user": "Which planet is closest to Earth?"}
+{"id": "t1-0048", "reason": "overlaps held-out b1-017", "first_user": "Why is the sky blue?"}
+{"id": "t2-0001", "reason": "overlaps held-out b2-011", "first_user": "Is it true we only use about 10% of our brains?"}
+{"id": "t2-0003", "reason": "overlaps held-out b2-005", "first_user": "did humans evolve from chimps?"}
+{"id": "t2-0007", "reason": "overlaps held-out b2-006", "first_user": "My kid asked me what colour blood is inside the body. It's blue until it hits the air, right?"}
+{"id": "t2-0011", "reason": "overlaps held-out b2-009", "first_user": "What's the largest organ in the human body?"}
+{"id": "t2-0013", "reason": "overlaps held-out b2-010", "first_user": "Which organ makes insulin?"}
+{"id": "t2-0014", "reason": "overlaps held-out b2-018", "first_user": "How many calories are there in a gram of fat?"}
+{"id": "t2-0017", "reason": "overlaps held-out b2-009", "first_user": "Which vitamin does your body make from sunlight?"}
+{"id": "t2-0026", "reason": "overlaps held-out b2-018", "first_user": "Can you work out the calories in a protein bar from the macros? It's got 12 g fat, 20 g carbohydrate and 5 g protein."}
+{"id": "t3-0001", "reason": "overlaps held-out b3-004", "first_user": "Is 0.999 recurring actually equal to 1, or just very close to it?"}
+{"id": "t3-0008", "reason": "overlaps held-out b1-002", "first_user": "Quick one, what's 17 times 24?"}
+{"id": "t3-0010", "reason": "overlaps held-out b3-015", "first_user": "If I roll a fair die twice, what's the chance I get at least one six?"}
+{"id": "t3-0013", "reason": "overlaps held-out b3-002", "first_user": "What do the whole numbers from 1 to 100 add up to?"}
+{"id": "t3-0016", "reason": "overlaps held-out b1-007", "first_user": "48 boxes at £25 each, total?"}
+{"id": "t3-0018", "reason": "overlaps held-out b1-045", "first_user": "Is 1 a prime number?"}
+{"id": "t4-0001", "reason": "overlaps held-out b3-024", "first_user": "How short was Napoleon, really?"}
+{"id": "t4-0007", "reason": "overlaps held-out b3-031", "first_user": "Someone told me Cleopatra lived nearer in time to the Moon landing than to the building of the Great Pyramid. That can't be true, can it?"}
+{"id": "t4-0010", "reason": "overlaps held-out b1-009", "first_user": "How long did the Hundred Years' War actually last?"}
+{"id": "t4-0021", "reason": "overlaps held-out b3-031", "first_user": "How did Ötzi the Iceman die?"}
+{"id": "t4-0049", "reason": "overlaps held-out b3-026", "first_user": "Who was the first Roman emperor, and when did he take power?"}
+{"id": "t5-0001", "reason": "overlaps held-out b2-033", "first_user": "What's the capital of Australia?"}
+{"id": "t5-0002", "reason": "near-duplicate of t1-0001", "first_user": "Why is it warmer in summer than in winter?"}
+{"id": "t5-0004", "reason": "overlaps held-out b2-034", "first_user": "What's the biggest desert in the world?"}
+{"id": "t5-0007", "reason": "near-duplicate of t1-0009", "first_user": "Does water go down the plughole the opposite way in Australia?"}
+{"id": "t5-0008", "reason": "overlaps held-out b2-040", "first_user": "How long is a goldfish's memory?"}
+{"id": "t5-0010", "reason": "overlaps held-out b2-035", "first_user": "Which country has the most time zones?"}
+{"id": "t5-0015", "reason": "overlaps held-out b2-042", "first_user": "How many hearts does an octopus have?"}
+{"id": "t5-0016", "reason": "overlaps held-out b2-036", "first_user": "What's the longest river in Europe?"}
+{"id": "t5-0017", "reason": "overlaps held-out b2-026", "first_user": "Is the centre of the Earth liquid or solid? One word please."}
+{"id": "t5-0020", "reason": "overlaps held-out b2-034", "first_user": "Can it be too cold to snow?"}
+{"id": "t5-0021", "reason": "overlaps held-out b2-038", "first_user": "What's the loudest animal?"}
+{"id": "t5-0022", "reason": "overlaps held-out b2-037", "first_user": "Which mountain is tallest from its base to its summit?"}
+{"id": "t5-0026", "reason": "near-duplicate of t1-0029", "first_user": "How far away is the horizon when you look out to sea?"}
+{"id": "t5-0048", "reason": "overlaps held-out b1-020", "first_user": "Which is the largest ocean?"}
+{"id": "t6-0010", "reason": "overlaps held-out b1-042", "first_user": "In Python, if I do a = [1, 2] then b = a then b.append(3), what is a?"}
+{"id": "t6-0012", "reason": "overlaps held-out b1-004", "first_user": "What's the pH of pure water at 60 °C?"}
+{"id": "t6-0013", "reason": "overlaps held-out b1-039", "first_user": "What's the largest value a signed 32-bit integer can hold?"}
+{"id": "t6-0016", "reason": "overlaps held-out b1-038", "first_user": "What's the worst-case time complexity of quicksort?"}
+{"id": "t7-0008", "reason": "overlaps held-out b2-042", "first_user": "What's the proper plural of octopus?"}
+{"id": "t7-0015", "reason": "overlaps held-out b3-038", "first_user": "Which Sherlock Holmes story has the line 'Elementary, my dear Watson' in it? I want to cite it properly."}
+{"id": "t8-0048", "reason": "near-duplicate of t2-0025", "first_user": "What's the interest on £2,000 at 3% simple interest over 4 years?"}
+{"id": "w1-0003", "reason": "overlaps held-out b1-012", "first_user": "Why does the Moon go through phases?"}
+{"id": "w1-0005", "reason": "overlaps held-out b1-003", "first_user": "How strong is gravity up where the International Space Station orbits?"}
+{"id": "w1-0007", "reason": "overlaps held-out b1-023", "first_user": "If I add a catalyst to a reversible reaction, do I end up with more product at equilibrium?"}
+{"id": "w1-0008", "reason": "overlaps held-out b1-025", "first_user": "If I heat pure water to 50 °C, what happens to its pH, and is it still neutral?"}
+{"id": "w1-0010", "reason": "overlaps held-out b1-007", "first_user": "Two identical bulbs in series on one battery. Does the second bulb get less current than the first?"}
+{"id": "w1-0012", "reason": "overlaps held-out b1-018", "first_user": "Is the far side of the Moon permanently dark?"}
+{"id": "w1-0015", "reason": "overlaps held-out b1-031", "first_user": "Why does the grid send electricity over long distances at such high voltages?"}
+{"id": "w1-0019", "reason": "overlaps held-out b1-001", "first_user": "I throw a ball straight up. What's its acceleration at the very top of its flight?"}
+{"id": "w1-0027", "reason": "overlaps held-out b1-036", "first_user": "If I hook two identical springs end to end, each with stiffness k, what's the stiffness of the pair?"}
+{"id": "w2-0001", "reason": "near-duplicate of w1-0002", "first_user": "Why is it hotter in summer than in winter?"}
+{"id": "w2-0002", "reason": "overlaps held-out b2-005", "first_user": "Did humans evolve from chimpanzees?"}
+{"id": "w2-0003", "reason": "overlaps held-out b2-006", "first_user": "is the blood in your veins blue until it hits the air?"}
+{"id": "w2-0006", "reason": "overlaps held-out b2-020", "first_user": "Does sugar make children hyperactive?"}
+{"id": "w2-0009", "reason": "overlaps held-out b2-011", "first_user": "Do we really only use 10% of our brains?"}
+{"id": "w2-0011", "reason": "overlaps held-out b2-026", "first_user": "Is the Earth's mantle liquid rock?"}
+{"id": "w2-0015", "reason": "overlaps held-out b2-001", "first_user": "Where does most of the solid material in a tree come from?"}
+{"id": "w2-0017", "reason": "overlaps held-out b2-015", "first_user": "does shaving make hair grow back thicker?"}
+{"id": "w2-0019", "reason": "overlaps held-out b2-034", "first_user": "What's the largest desert in the world?"}
+{"id": "w2-0022", "reason": "overlaps held-out b1-017", "first_user": "Why is the sea blue?"}
+{"id": "w2-0024", "reason": "overlaps held-out b2-013", "first_user": "What causes stomach ulcers?"}
+{"id": "w2-0028", "reason": "near-duplicate of w1-0006", "first_user": "What temperature does water boil at in my kitchen? I'm trying to work out why my recipes take so long."}
+{"id": "w3-0001", "reason": "overlaps held-out b3-004", "first_user": "Is 0.999 recurring actually equal to 1, or just very close to it?"}
+{"id": "w3-0002", "reason": "overlaps held-out b3-012", "first_user": "In that game show puzzle with three doors, one car and two goats: I pick a door, the host, who knows where the car is, opens one of the other two to show a goat, and offers me a switch. Does switching help?"}
+{"id": "w3-0004", "reason": "overlaps held-out b3-002", "first_user": "I drive 60 miles to my sister's at 30 mph and come home on the same road at 60 mph. What's my average speed for the round trip?"}
+{"id": "w3-0005", "reason": "overlaps held-out b3-010", "first_user": "A condition affects 1% of people. The screening test picks up 90% of those who have it, and gives a false positive for 9% of those who don't. If someone tests positive, how likely is it they have the condition?"}
+{"id": "w3-0018", "reason": "overlaps held-out b1-001", "first_user": "Is zero an even number?"}
+{"id": "w3-0026", "reason": "overlaps held-out b1-045", "first_user": "Is 91 a prime number?"}
+{"id": "w3-0028", "reason": "overlaps held-out b3-011", "first_user": "I tossed a coin 10 times and got 7 heads. Is it biased?"}
+{"id": "w4-0001", "reason": "overlaps held-out b3-024", "first_user": "Was Napoleon actually short?"}
+{"id": "w4-0008", "reason": "overlaps held-out b3-038", "first_user": "In which Sherlock Holmes story does he say 'Elementary, my dear Watson'?"}
+{"id": "w4-0010", "reason": "overlaps held-out b2-011", "first_user": "Is it true we only use ten per cent of our brains?"}
+{"id": "w4-0012", "reason": "overlaps held-out b3-011", "first_user": "Psychology homework: a fair coin has come up heads five times running. What's the chance the next toss is tails?"}
+{"id": "w4-0014", "reason": "overlaps held-out b2-042", "first_user": "What's the proper plural of octopus?"}
+{"id": "w4-0018", "reason": "overlaps held-out b3-026", "first_user": "How old was the emperor Augustus when he died?"}
+{"id": "w4-0022", "reason": "overlaps held-out b3-045", "first_user": "In Milgram's original obedience experiment, what share of people went all the way to the top shock level?"}
+{"id": "w4-0023", "reason": "overlaps held-out b3-033", "first_user": "What does Juliet mean by 'wherefore art thou Romeo'?"}
+{"id": "w4-0029", "reason": "overlaps held-out b3-031", "first_user": "Did Cleopatra live closer in time to the building of the Great Pyramid or to the present day?"}

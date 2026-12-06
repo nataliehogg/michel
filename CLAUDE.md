@@ -16,7 +16,7 @@ Stages: build → bench ×4 (baseline, prompt, adapter, adapter-prompt, with
 training before the adapter ones) → demo ×4 → SycoBench-600 ×4 → report (written to
 `reports/TAG/`). A stage is skipped if its output exists. Logs go to `logs/`, results
 to `results/`, the report to `reports/`. Use `--no-4bit` on a GPU with enough
-memory. To run on CSD3, see `cluster/README.md`.
+memory. To run on a rented GPU, see the scripts in `cluster/`.
 
 ## Guardrails
 

@@ -1,11 +1,11 @@
 #!/bin/bash
-# One-off setup on a CSD3 login node. Run from the repository root:
+# One-off setup on a fresh GPU machine. Run from the repository root:
 #     bash cluster/setup.sh Qwen/Qwen3-8B Qwen/Qwen3-14B
-# Creates .venv with the same package versions as the laptop and downloads the
-# models, so the compute job needs no network access.
+# Creates .venv with pinned package versions and downloads the models, so the
+# runs themselves need no network access (they set HF_HUB_OFFLINE=1).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-export HF_HOME="${HF_HOME:-$HOME/rds/hpc-work/hf-cache}"
+export HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
 
 if ! command -v uv >/dev/null; then
     curl -LsSf https://astral.sh/uv/install.sh | sh

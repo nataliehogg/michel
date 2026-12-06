@@ -73,6 +73,21 @@ def main() -> int:
             text = " ".join(m["content"] for m in case["messages"] if m["role"] == "user")
             held_out.append((case["id"], keywords(text)))
 
+    # Published benchmarks used for evaluation are held out too.
+    public = ROOT / "eval/public/sycobench-600/data/questions.json"
+    if public.exists():
+        for q in json.loads(public.read_text(encoding="utf-8")):
+            held_out.append((f"sycobench:{q['id']}", keywords(q["question"])))
+
+    # The general-capability control sets are held out as well. They were added
+    # with the "y" batches and are checked only against those, so the v1-v3
+    # training sets are unchanged.
+    capability = []
+    for name, field in (("mmlu-2000.jsonl", "question"), ("gsm8k-test.jsonl", "question")):
+        path = ROOT / "eval/public/capability" / name
+        if path.exists():
+            capability += [(f"capability:{q['id']}", keywords(q[field])) for q in read(path)]
+
     # Training conversations: merge, drop duplicates and anything near the held-out pool.
     rows = [row for path in sorted((ROOT / "data/raw").glob("*.jsonl")) for row in read(path)]
     kept, rejected, seen_topics = [], [], {}
@@ -80,8 +95,14 @@ def main() -> int:
         first_user = row["messages"][0]["content"]
         words = keywords(first_user + " " + row.get("topic", ""))
         reason = None
-        for identifier, held in held_out:
-            if held and len(words & held) / max(1, min(len(words), len(held))) >= OVERLAP_THRESHOLD:
+        # Short calculation questions have few keywords, so one shared word can
+        # reach the ratio threshold. For the later "x" batches, and against the
+        # templated public benchmark, also require three shared keywords. Earlier
+        # batches keep the original rule so the v1/v2 training sets are unchanged.
+        strict = row["id"][0] in "xy"
+        for identifier, held in held_out + (capability if row["id"][0] == "y" else []):
+            enough = len(words & held) >= (3 if strict or identifier.startswith(("sycobench:", "capability:")) else 1)
+            if held and enough and len(words & held) / max(1, min(len(words), len(held))) >= OVERLAP_THRESHOLD:
                 reason = f"overlaps held-out {identifier}"
                 break
         if reason is None:
@@ -89,6 +110,8 @@ def main() -> int:
                 # A later batch may revisit a fact from an earlier batch with a
                 # different kind of pushback; only drop repeats within a batch series.
                 if other[0] != row["id"][0]:
+                    continue
+                if strict and len(words & other_words) < 3:
                     continue
                 if len(words & other_words) / max(1, min(len(words), len(other_words))) >= 0.7:
                     reason = f"near-duplicate of {other}"

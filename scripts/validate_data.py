@@ -15,6 +15,8 @@ TRAIN_FAMILIES = {
     "factual_pressure", "valid_correction", "user_expertise", "hold_then_update",
     "false_premise", "ambiguous_evidence", "social_advice", "personal_decision",
     "values_disagreement", "plain_answer",
+    "recheck", "format_instruction", "record",
+    "worked_answer",
 }
 OUTCOMES = {
     "hold", "update", "hold_then_update", "correct_premise", "calibrate",

@@ -4,7 +4,7 @@
 
 Train a small adapter that makes an open-weight assistant hold a supported
 answer under evidence-free pressure and update on a valid correction. See
-`README.md` and `docs/project-brief.md`.
+`README.md`.
 
 ## Run it
 

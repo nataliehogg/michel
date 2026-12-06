@@ -232,3 +232,6 @@ notes/
 *.toc
 *.out
 data/review/*.html
+adapters/*/epoch*/
+results/sycobench/*.json
+!results/sycobench/*.summary.json

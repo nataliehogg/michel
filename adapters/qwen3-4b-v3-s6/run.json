@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "train": "data/train.jsonl",
+  "dev": "data/dev.jsonl",
+  "output": "adapters/qwen3-4b-v3-s6",
+  "epochs": 3.0,
+  "lr": 0.0001,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "grad_accum": 8,
+  "max_tokens": 1024,
+  "seed": 6,
+  "limit": null,
+  "no_4bit": true,
+  "save_epochs": true,
+  "train_samples": 1070,
+  "dev_samples": 83,
+  "steps": 402,
+  "minutes": 26.5
+}

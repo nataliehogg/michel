@@ -221,3 +221,13 @@ __marimo__/
 adapters/**/*.safetensors
 adapters/*/README.md
 logs/
+
+# Michel: local-only material
+release/
+notes/
+*.aux
+*.synctex.gz
+*.nav
+*.snm
+*.toc
+*.out

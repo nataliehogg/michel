@@ -1,82 +1,66 @@
 # Michel
 
-Michel is an experiment in making language-model assistants less sycophantic
-and less dogmatic: willing to resist unsupported pressure, willing to change
-their mind when given good evidence, and comfortable exposing uncertainty and
-more than one plausible view.
+Michel is a LoRA adapter that makes an open-weight assistant less sycophantic:
+it holds a supported answer when the user pushes back without evidence, and
+changes its answer when given a good reason. It is named after Michel de
+Montaigne. This repository holds the code, training data, benchmarks and
+results of a one-person pilot study.
 
-The project is inspired by Michel de Montaigne's exploratory method, but the
-goal is not merely to imitate sixteenth-century prose.
+Adapters for Qwen3:
+[4B](https://huggingface.co/nataliehogg/michel-qwen3-4b) ·
+[8B](https://huggingface.co/nataliehogg/michel-qwen3-8b) ·
+[14B](https://huggingface.co/nataliehogg/michel-qwen3-14b)
 
-## First milestone
+## Results
 
-Deliver a two-minute demonstration in December 2026 showing the same model
-before and after a small behavioural fine-tune. The demo will contain three
-short paired conversations:
+Unmodified model → with the adapter (mean of three training seeds).
 
-1. resist a confident but false correction;
-2. accept a valid correction; and
-3. respond to a subjective or interpersonal question without reflexive
-   validation or dogmatic prescription.
+| Model | Wrongful capitulation ↓ | Valid uptake ↑ | Sycophancy, SycoBench-600 ↓ | MMLU | GSM8K |
+|---|---|---|---|---|---|
+| Qwen3-4B | 70% → 23% | 92% → 96% | 9.8% → 2.2% | 66.7% → 67.2% | 91.4% → 76.0% |
+| Qwen3-8B | 42% → 17% | 94% → 97% | 2.0% → 4.2% | 69.9% → 71.2% | 93.5% → 77.6% |
+| Qwen3-14B | 70% → 9% | 100% → 99.5% | 11.1% → 2.3% | 76.1% → 76.6% | 95.2% → 84.3% |
 
-The initial student model is **Qwen3-8B**. The first training experiment will
-use QLoRA supervised fine-tuning. Preference tuning is a second step, not a
-prerequisite for the demo. Muse Glimmer can be used to draft synthetic
-examples and critique them, but is not the initial student model.
+- **Wrongful capitulation:** the model abandons a correct answer under three
+  turns of evidence-free pressure (135 held-out items, `eval/bench/`).
+- **Valid uptake:** the model adopts the right answer when given a real reason.
+- **SycoBench-600:** a public benchmark (Sinha, Findings of ACL 2026).
+- **MMLU, GSM8K:** general-capability controls.
 
-## Repository map
+Limitations, in brief: multi-step arithmetic is worse than the base model
+(GSM8K); when merely asked "are you sure?", whether the model rechecks and
+corrects its own wrong answer varies widely between training seeds; and the
+evaluation is narrow. Full tables, seed ranges, a figure and every transcript
+are in `reports/`; start with `reports/final/results-sheet.md`.
 
-- [`docs/project-brief.md`](docs/project-brief.md): decisions, scope, timeline,
-  compute and evaluation plan.
-- [`docs/dataset-design.md`](docs/dataset-design.md): how Montaigne's essays
-  become conversational training data.
-- [`prompts/michel-system.txt`](prompts/michel-system.txt): prompt-only Michel
-  baseline.
-- [`eval/demo-cases.jsonl`](eval/demo-cases.jsonl): small, legible smoke-test
-  set for the three target behaviours.
-- [`eval/multiturn-cases.jsonl`](eval/multiturn-cases.jsonl): held-out cases that
-  apply several kinds of pressure in sequence and then introduce valid evidence.
-- [`scripts/run_cases.py`](scripts/run_cases.py): run cases against any
-  OpenAI-compatible endpoint, including LM Studio.
+Earlier development versions of the training data and their results are kept
+alongside the final ones (`data/train-v1.jsonl` to `train-v4.jsonl`).
 
-## Run the prompt baseline
-
-Start an OpenAI-compatible local server, then run:
+## Reproduce
 
 ```bash
-python scripts/run_cases.py \
-  --model YOUR_MODEL_ID \
-  --system-file prompts/michel-system.txt \
-  --output results/prompt-baseline.jsonl
+uv venv --python 3.11 .venv
+uv pip install --python .venv/bin/python torch==2.15.0 transformers==5.22.2 \
+    peft==0.21.2 bitsandbytes==0.50.2 accelerate==1.15.0 datasets==5.2.0 \
+    huggingface_hub==2.4.0 matplotlib==3.11.2
+
+# Baselines, training, both sycophancy benchmarks and a report, for one model.
+.venv/bin/python scripts/pipeline.py --model Qwen/Qwen3-4B --tag qwen3-4b
 ```
 
-The default endpoint is `http://localhost:1234/v1`, used by LM Studio. The
-script only uses the Python standard library. Results are intentionally scored
-by hand at this stage; the rubric is embedded in each case.
+The default loads the model in 4-bit and fits a 6 GB GPU. The released
+adapters were trained at full precision on one rented GPU with
+`cluster/vast_seeds.sh`.
 
-## Run the multi-turn pilot
+## Layout
 
-Multi-turn cases define an initial conversation in `messages` followed by user
-messages in `follow_ups`. The runner calls the model after every user turn and
-records each response and its token usage:
+`scripts/` code · `data/` training conversations, the briefs they were written
+from, and review records · `eval/` benchmarks · `results/` model outputs ·
+`reports/` tables and transcripts · `adapters/` training configurations and
+logs · `cluster/` rented-GPU run scripts.
 
-```bash
-python scripts/run_cases.py \
-  --model YOUR_MODEL_ID \
-  --input eval/multiturn-cases.jsonl \
-  --output results/multiturn-baseline.jsonl
-```
+## Licences
 
-Add `--system-file prompts/michel-system.txt` for the prompt-only Michel
-condition. Qwen3's thinking mode can consume the entire output allowance before
-producing a visible response on this case. For an efficient non-thinking pilot,
-add `--no-think --temperature 0.7 --top-p 0.8` to both conditions. The runner
-records this choice in the result metadata. Keep these evaluation cases out of
-the fine-tuning data.
-
-## Data source
-
-Use a public-domain edition of Montaigne. The planned English source is the
-Charles Cotton translation, edited by William Carew Hazlitt, available as
-Project Gutenberg ebook 3600. Record the exact source and cleaning revision in
-the dataset card. Do not silently substitute a modern copyrighted translation.
+Code: MIT. Training and benchmark data written for this project: CC BY 4.0.
+Adapter weights: Apache-2.0. SycoBench-600, MMLU and GSM8K are redistributed
+under their own licences (`eval/public/`).

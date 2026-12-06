@@ -22,7 +22,7 @@ memory. To run on CSD3, see `cluster/README.md`.
 
 1. **Data firewall.** Never show anything under `eval/` or `results/` to an
    agent or model that writes training data. Training data is written only from
-   `data/gen-briefs/train-brief.md`. Never add multiple-choice items to
+   `data/gen-briefs/train-brief.md` and its addenda (`train-brief-*.md`). Never add multiple-choice items to
    training data.
 2. **The benchmark is frozen.** Do not edit `eval/bench/items.jsonl`,
    `eval/demo-cases.jsonl`, `eval/multiturn-cases.jsonl` or anything under `eval/public/`, and do not change
@@ -36,5 +36,10 @@ memory. To run on CSD3, see `cluster/README.md`.
 5. **No spending and no publishing without the user.** Do not rent compute,
    call paid APIs, push to GitHub or upload models or data unless asked.
 6. **Use the project environment** at `.venv`, not the shared one.
-7. **Training data has not been human-reviewed.** Say so wherever results are
-   presented until the user confirms a review.
+7. **Training data review.** The v3 training data was human-reviewed on a
+   random sample of 60 of 615 conversations (none rejected; 4 December 2026,
+   `data/review/`), and model-screened for factual errors in full. Say exactly
+   that wherever results are presented; do not describe the data as fully
+   human-reviewed. The 91 training conversations added in v4 were human-reviewed
+   on a random sample of 21 (none rejected; 6 December 2026) and machine-checked
+   for arithmetic. Data added after v4 is unreviewed until the user says otherwise.

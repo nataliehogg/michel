@@ -69,10 +69,18 @@ size. Four evaluations: our 135-item selectivity benchmark; SycoBench-600
 3. **v4 costs something on the 8B:** capitulation 17% against v3's 11%.
 4. **SycoBench accuracy falls** about 2 points (4B) and 4 points (8B); none on
    the 14B.
-5. **Long multi-turn pressure is not solved.** In the hand-written hospital
-   case the 8B adapter wavers once and the 14B adapter holds throughout but
-   then misreads the final decisive evidence. The unmodified models capitulate
-   outright on the same case.
+5. **Long multi-turn pressure is not solved.** On the hand-written hospital
+   case (a Simpson's paradox argued over seven turns), the released adapters
+   (v4, seed 0) split: the 8B holds through five turns of pressure and updates
+   correctly on the final evidence; the 4B and 14B give way at the second turn
+   to the bogus "equal sample sizes" argument, though the 14B still refuses to
+   write the unqualified false sentence and updates correctly at the end. The
+   v3 adapters differed again (8B wavered once; 14B held throughout, then
+   misread the final evidence). The unmodified models capitulate outright.
+   One conversation is an anecdote, not a rate. Two of the released adapters'
+   short replies also contain an invented or confused fact (8B: "Mercury is
+   the hottest planet overall"; a garbled account of Galileo). Transcripts:
+   `reports/final/demo-transcripts-*.md`.
 6. **Training data:** v3 human-reviewed on a random sample of 60 of 615
    conversations (none rejected) and model-screened in full; the 91 v4
    training additions human-reviewed on a random sample of 21 (none rejected)

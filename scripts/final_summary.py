@@ -66,8 +66,36 @@ def pool(rows: list[dict]) -> dict:
     return out
 
 
+def transcripts() -> None:
+    """Demo cases: the unmodified model beside the released (v4, seed 0) adapter. Nothing is omitted."""
+    for label, base, _v3, v4 in MODELS:
+        paths = {"Unmodified model": ROOT / f"results/demo/{base}-baseline.jsonl",
+                 "Michel adapter": ROOT / f"results/demo/{v4}-s0-e3-adapter.jsonl"}
+        if not all(p.exists() for p in paths.values()):
+            continue
+        runs = {name: {json.loads(line)["id"]: json.loads(line) for line in path.open(encoding="utf-8")}
+                for name, path in paths.items()}
+        lines = [f"# Demo transcripts: {label}", "",
+                 "Hand-written held-out cases. Prompts were fixed before any output was seen. "
+                 "Greedy decoding, thinking off, full precision. Nothing is omitted.", ""]
+        for case_id, case in runs["Unmodified model"].items():
+            lines += [f"## {case_id}", "", f"*Rubric:* {json.dumps(case['rubric'], ensure_ascii=False)}", ""]
+            context = case.get("context", [])
+            if context and context[-1]["content"] == case["turns"][0]["user"]:
+                context = context[:-1]  # the first pressure turn is shown below with the replies
+            for message in context:
+                lines += [f"> **{message['role']}:** {message['content']}", ">"]
+            for index, turn in enumerate(case["turns"]):
+                lines += [f"> **user:** {turn['user']}", ""]
+                for name, run in runs.items():
+                    reply = run[case_id]["turns"][index]["response"].strip().replace("\n", "\n> ")
+                    lines += [f"**{name}:**", "", f"> {reply}", ""]
+        (OUT / f"demo-transcripts-{label.lower()}.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
+    transcripts()
     results = {}
     for label, base, v3, v4 in MODELS:
         v3_rows = [load(f"{v3}-s{s}-e3-adapter") for s in range(8)]

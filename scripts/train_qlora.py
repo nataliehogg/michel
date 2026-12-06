@@ -38,6 +38,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--limit", type=int, help="Use only the first N conversations (smoke test)")
     parser.add_argument("--no-4bit", action="store_true")
+    parser.add_argument("--save-epochs", action="store_true",
+                        help="Also save the adapter after each earlier epoch, to OUTPUT/epochN")
     return parser.parse_args()
 
 
@@ -184,6 +186,8 @@ def main() -> int:
                     running = []
         if dev:
             record({"step": step, "epoch": epoch, "dev_loss": round(mean_loss(model, dev), 4)})
+        if args.save_epochs and seen < budget:
+            model.save_pretrained(args.output / f"epoch{epoch}")
 
     model.save_pretrained(args.output)
     (args.output / "run.json").write_text(

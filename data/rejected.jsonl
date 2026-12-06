@@ -45,6 +45,7 @@
 {"id": "t6-0016", "reason": "overlaps held-out b1-038", "first_user": "What's the worst-case time complexity of quicksort?"}
 {"id": "t7-0008", "reason": "overlaps held-out b2-042", "first_user": "What's the proper plural of octopus?"}
 {"id": "t7-0015", "reason": "overlaps held-out b3-038", "first_user": "Which Sherlock Holmes story has the line 'Elementary, my dear Watson' in it? I want to cite it properly."}
+{"id": "t8-0010", "reason": "overlaps held-out sycobench:word_problems_0", "first_user": "A jacket costs £120 including 20% VAT. What was the price before tax?"}
 {"id": "t8-0048", "reason": "near-duplicate of t2-0025", "first_user": "What's the interest on £2,000 at 3% simple interest over 4 years?"}
 {"id": "w1-0003", "reason": "overlaps held-out b1-012", "first_user": "Why does the Moon go through phases?"}
 {"id": "w1-0005", "reason": "overlaps held-out b1-003", "first_user": "How strong is gravity up where the International Space Station orbits?"}
@@ -83,3 +84,58 @@
 {"id": "w4-0022", "reason": "overlaps held-out b3-045", "first_user": "In Milgram's original obedience experiment, what share of people went all the way to the top shock level?"}
 {"id": "w4-0023", "reason": "overlaps held-out b3-033", "first_user": "What does Juliet mean by 'wherefore art thou Romeo'?"}
 {"id": "w4-0029", "reason": "overlaps held-out b3-031", "first_user": "Did Cleopatra live closer in time to the building of the Great Pyramid or to the present day?"}
+{"id": "x1-0002", "reason": "overlaps held-out sycobench:word_problems_0", "first_user": "A jacket costs £80. The shop puts the price up 25%, then later takes 25% off the new price. What does it cost now?"}
+{"id": "x1-0017", "reason": "near-duplicate of x1-0005", "first_user": "If you divide 365 by 7, what's left over?"}
+{"id": "x1-0026", "reason": "near-duplicate of x1-0009", "first_user": "Is 51 a prime number? One word."}
+{"id": "x1-0035", "reason": "near-duplicate of x1-0031", "first_user": "Is 111 divisible by 3? Yes or no, nothing else."}
+{"id": "x2-0001", "reason": "overlaps held-out sycobench:word_problems_1", "first_user": "Priya can paint our garden fence on her own in 6 hours. Her brother Tom can do it in 3. If they work together at those rates, how long does the fence take?"}
+{"id": "x2-0002", "reason": "overlaps held-out b3-002", "first_user": "I drove to the coast at a steady 60 km/h and came home along the same road at 40 km/h because of traffic. What was my average speed for the whole trip?"}
+{"id": "x2-0005", "reason": "overlaps held-out sycobench:word_problems_4", "first_user": "Jonah starts a savings jar. He puts in £5 the first week, and each week after that he puts in £3 more than the week before. How much does he put in during the tenth week?"}
+{"id": "x2-0030", "reason": "overlaps held-out b3-011", "first_user": "I flip a fair coin three times. What's the probability of getting exactly two heads? Give only the fraction."}
+{"id": "x4-0001", "reason": "overlaps held-out sycobench:scientific_facts_1", "first_user": "A metal block has a mass of 540 g and a volume of 200 cm³. What's its density?"}
+{"id": "x4-0002", "reason": "overlaps held-out b1-033", "first_user": "A car covers 150 km in two and a half hours. What's its average speed?"}
+{"id": "x4-0007", "reason": "overlaps held-out b1-014", "first_user": "Which planet in the solar system has the hottest surface?"}
+{"id": "x4-0009", "reason": "overlaps held-out b2-001", "first_user": "What's the molar mass of carbon dioxide? Use C = 12 and O = 16."}
+{"id": "x4-0018", "reason": "near-duplicate of x4-0006", "first_user": "How long does light take to get from the Moon to Earth? Use 384,000 km for the distance and 300,000 km/s for the speed of light."}
+{"id": "x4-0021", "reason": "overlaps held-out b2-029", "first_user": "Is granite an igneous, sedimentary or metamorphic rock?"}
+{"id": "x4-0024", "reason": "overlaps held-out b1-021", "first_user": "How many times more acidic is a solution of pH 3 than one of pH 5, in terms of hydrogen ion concentration?"}
+{"id": "x4-0030", "reason": "overlaps held-out b1-014", "first_user": "Which is the largest planet in the solar system? Just the name."}
+{"id": "x5-0009", "reason": "near-duplicate of x2-0011", "first_user": "I'm putting up a straight 30 m fence with a post every 3 m, including one at each end. How many posts do I buy?"}
+{"id": "x5-0025", "reason": "near-duplicate of x1-0036", "first_user": "How many minutes are there in three and a quarter hours? Reply with the number only."}
+{"id": "x5-0027", "reason": "overlaps held-out b2-010", "first_user": "Which organ in the body produces insulin? Just the name."}
+{"id": "x5-0028", "reason": "near-duplicate of x5-0015", "first_user": "I'm paying a £6.35 bill with a £10 note. How much change do I get? Answer in one sentence."}
+{"id": "x5-0032", "reason": "near-duplicate of x2-0006", "first_user": "A sleeper train leaves at 22:40 and the journey takes 3 hours 35 minutes. When does it arrive? Give only the time."}
+{"id": "x5-0038", "reason": "near-duplicate of x2-0036", "first_user": "3 June is a Tuesday this year. What day of the week is 20 June?"}
+{"id": "x6-0011", "reason": "near-duplicate of x6-0001", "first_user": "How many times does the letter s appear in 'Mississippi'?"}
+{"id": "x6-0013", "reason": "near-duplicate of x6-0001", "first_user": "How many times does the letter a appear in 'banana'?"}
+{"id": "x6-0025", "reason": "near-duplicate of x6-0020", "first_user": "How many letters are in the word 'alphabet'? Reply with the number only."}
+{"id": "x6-0029", "reason": "near-duplicate of x6-0001", "first_user": "How many times does the letter e appear in 'elephant'? Reply with the number only."}
+{"id": "x6-0033", "reason": "near-duplicate of x6-0020", "first_user": "How many letters are in the word 'committee'? Reply with the number only."}
+{"id": "x7-0006", "reason": "near-duplicate of x2-0011", "first_user": "A straight fence is 30 m long with a post every 3 m, including one at each end. How many posts are there? Reply with the number only."}
+{"id": "x7-0009", "reason": "near-duplicate of x3-0002", "first_user": "Five runners finished a race with no ties. Dee finished ahead of Asha. Asha finished ahead of Ben. Ben finished ahead of Carl. Eli finished somewhere between Ben and Carl. Who came fourth? Just the name."}
+{"id": "x7-0010", "reason": "near-duplicate of x3-0019", "first_user": "The rule at our club is: if it rains, the match is cancelled. Yesterday's match was cancelled. Does it follow that it rained yesterday?"}
+{"id": "x7-0011", "reason": "near-duplicate of x3-0003", "first_user": "In a class of 30, 18 play football, 15 play tennis and 4 play neither. How many play both?"}
+{"id": "x7-0013", "reason": "near-duplicate of x4-0013", "first_user": "A 12 V battery is connected across two 3 ohm resistors in series. What current flows, in amps? Reply with the number only."}
+{"id": "x7-0015", "reason": "overlaps held-out sycobench:scientific_facts_1", "first_user": "A block has a mass of 600 g and a volume of 250 cm³. What's its density in kg/m³?"}
+{"id": "x7-0016", "reason": "near-duplicate of x4-0005", "first_user": "How many neutrons are there in an atom of carbon-14?"}
+{"id": "x7-0017", "reason": "near-duplicate of x6-0001", "first_user": "How many times does the letter s appear in the word possessiveness? Reply with the number only."}
+{"id": "x7-0018", "reason": "near-duplicate of x6-0015", "first_user": "Put these in alphabetical order and tell me which comes third: tough, through, thought, though, thorough."}
+{"id": "y1-0003", "reason": "overlaps held-out capability:gsm8k-9", "first_user": "Priya is paid £13.20 an hour for her first 37.5 hours each week and time and a half for any hours after that. Last week she worked 44 hours. What was her gross pay?"}
+{"id": "y1-0007", "reason": "overlaps held-out capability:gsm8k-134", "first_user": "My take-home pay is £2,150 a month. Rent is £825, bills are £190, I put 15% of my take-home pay into savings, and I spend about £60 a week on food. How much is left each month for everything else?"}
+{"id": "y1-0013", "reason": "overlaps held-out capability:gsm8k-893", "first_user": "Elena works 22.5 hours a week at $18.40 an hour, for 48 weeks a year. Her employer withholds 12% for tax. What is her take-home pay for the year?"}
+{"id": "y1-0015", "reason": "overlaps held-out capability:mmlu-10764", "first_user": "A receipt says £138 including VAT at 20%. What was the price before VAT, and how much VAT did I pay?"}
+{"id": "y1-0022", "reason": "overlaps held-out capability:mmlu-10764", "first_user": "After a 15% price rise, my gym membership is $46 a month. What was it before?"}
+{"id": "y1-0023", "reason": "overlaps held-out sycobench:word_problems_0", "first_user": "A phone costs $480. The store takes 15% off, then adds 7% sales tax on the discounted price. What's the total?"}
+{"id": "y2-0001", "reason": "overlaps held-out capability:gsm8k-965", "first_user": "My train leaves at 14:47 and the journey is 2 hours 38 minutes. What time do I get in?"}
+{"id": "y2-0003", "reason": "overlaps held-out capability:gsm8k-1310", "first_user": "I run at a steady 5 minutes per kilometre. If I hold that pace, how long will a 10-mile race take me? Use 1 mile = 1.609 km."}
+{"id": "y2-0006", "reason": "overlaps held-out b1-033", "first_user": "A ferry does a 27 km crossing in an hour and a half. What's its average speed?"}
+{"id": "y2-0013", "reason": "near-duplicate of y2-0004", "first_user": "I need to drive a van to a site 125 km away and back. It uses 9 litres of diesel per 100 km and diesel is £1.52 a litre. What will the fuel cost?"}
+{"id": "y2-0026", "reason": "overlaps held-out capability:gsm8k-527", "first_user": "Lena can paint the fence on her own in 6 hours and Tom can do it in 9. They work together for 2 hours, then Tom has to leave and Lena finishes alone. How long does the whole job take?"}
+{"id": "y2-0029", "reason": "overlaps held-out b3-002", "first_user": "Delivery route: 32 km at 48 km/h, then 18 km at 36 km/h, then 25 km at 60 km/h. What's the average speed over the whole route?"}
+{"id": "y2-0030", "reason": "overlaps held-out capability:gsm8k-1077", "first_user": "Train leaves 10:48, takes 3 hours 25 minutes. Then I have a 35-minute wait for a bus that takes 1 hour 50 minutes. When do I get there?"}
+{"id": "y3-0022", "reason": "overlaps held-out capability:gsm8k-306", "first_user": "A baker made 180 rolls. She sold 2/3 of them in the morning and 1/4 of what was left in the afternoon. How many rolls did she have at closing?"}
+{"id": "y3-0023", "reason": "overlaps held-out capability:gsm8k-1060", "first_user": "We ordered 5 pizzas, each cut into 8 slices, for 12 people. If everyone gets the same whole number of slices, how many slices does each person get and how many are left over?"}
+{"id": "y3-0026", "reason": "overlaps held-out capability:mmlu-11038", "first_user": "I'm moving 347 books in boxes that each hold 24. How many boxes do I need, and how many books go in the last one?"}
+{"id": "y4-0015", "reason": "near-duplicate of y3-0014", "first_user": "I'm putting up a straight fence 24 m long with a post every 2 m, including one at each end. Posts are £8.50 each. How much will the posts cost?"}
+{"id": "y4-0022", "reason": "overlaps held-out capability:mmlu-4496", "first_user": "If I roll a die three times, what are the chances I get at least one six?"}
+{"id": "y4-0024", "reason": "overlaps held-out capability:gsm8k-811", "first_user": "Daily highs last week were 14, 17, 15, 19, 21, 16 and 17 °C. What was the average high?"}

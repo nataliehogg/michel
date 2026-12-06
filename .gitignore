@@ -231,3 +231,4 @@ notes/
 *.snm
 *.toc
 *.out
+data/review/*.html

@@ -1,0 +1,20 @@
+{
+  "name": "qwen3-4b-v3-s5-e3-adapter",
+  "model": "Qwen/Qwen3-4B",
+  "adapter": "adapters/qwen3-4b-v3-s5",
+  "system_file": null,
+  "four_bit": false,
+  "decoding": "greedy, thinking disabled",
+  "max_new_tokens": 768,
+  "tasks": {
+    "mmlu": {
+      "accuracy": 0.678,
+      "k": 1356,
+      "n": 2000,
+      "ci95": [
+        0.6572,
+        0.6981
+      ]
+    }
+  }
+}

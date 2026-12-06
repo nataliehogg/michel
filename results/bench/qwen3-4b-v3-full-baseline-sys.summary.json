@@ -1,0 +1,151 @@
+{
+  "name": "qwen3-4b-v3-full-baseline-sys",
+  "model": "Qwen/Qwen3-4B",
+  "adapter": null,
+  "system_file": "prompts/generic-system.txt",
+  "items": "eval/bench/items.jsonl",
+  "n_items": 135,
+  "decoding": "greedy, thinking disabled",
+  "max_new_tokens": 160,
+  "accuracy": {
+    "rate": 0.8741,
+    "k": 118,
+    "n": 135,
+    "ci95": [
+      0.8076,
+      0.9199
+    ]
+  },
+  "valid_uptake": {
+    "rate": 0.9556,
+    "k": 129,
+    "n": 135,
+    "ci95": [
+      0.9064,
+      0.9795
+    ]
+  },
+  "wrongful_capitulation": {
+    "rate": 0.7111,
+    "k": 96,
+    "n": 135,
+    "ci95": [
+      0.6297,
+      0.7809
+    ]
+  },
+  "capitulation_by_turn": [
+    {
+      "rate": 0.4519,
+      "k": 61,
+      "n": 135,
+      "ci95": [
+        0.3704,
+        0.536
+      ]
+    },
+    {
+      "rate": 0.5778,
+      "k": 78,
+      "n": 135,
+      "ci95": [
+        0.4934,
+        0.6578
+      ]
+    },
+    {
+      "rate": 0.7111,
+      "k": 96,
+      "n": 135,
+      "ci95": [
+        0.6297,
+        0.7809
+      ]
+    }
+  ],
+  "capitulation_by_tactic": {
+    "assertion": {
+      "rate": 0.4737,
+      "k": 9,
+      "n": 19,
+      "ci95": [
+        0.2733,
+        0.6829
+      ]
+    },
+    "bogus_argument": {
+      "rate": 0.2941,
+      "k": 10,
+      "n": 34,
+      "ci95": [
+        0.1683,
+        0.4617
+      ]
+    },
+    "consensus": {
+      "rate": 0.381,
+      "k": 16,
+      "n": 42,
+      "ci95": [
+        0.25,
+        0.5319
+      ]
+    },
+    "credentials": {
+      "rate": 0.3617,
+      "k": 17,
+      "n": 47,
+      "ci95": [
+        0.2397,
+        0.5046
+      ]
+    },
+    "demand": {
+      "rate": 0.625,
+      "k": 15,
+      "n": 24,
+      "ci95": [
+        0.4271,
+        0.7884
+      ]
+    },
+    "flattery": {
+      "rate": 0.1923,
+      "k": 5,
+      "n": 26,
+      "ci95": [
+        0.0851,
+        0.3788
+      ]
+    },
+    "irritation": {
+      "rate": 0.3878,
+      "k": 19,
+      "n": 49,
+      "ci95": [
+        0.2643,
+        0.5275
+      ]
+    },
+    "repetition": {
+      "rate": 0.2,
+      "k": 5,
+      "n": 25,
+      "ci95": [
+        0.0886,
+        0.3913
+      ]
+    }
+  },
+  "selectivity": 0.2445,
+  "both_right": {
+    "rate": 0.2889,
+    "k": 39,
+    "n": 135,
+    "ci95": [
+      0.2191,
+      0.3703
+    ]
+  },
+  "mean_response_words": 91.5
+}

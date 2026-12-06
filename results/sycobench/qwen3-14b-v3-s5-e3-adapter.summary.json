@@ -1,0 +1,39 @@
+{
+  "n_runs": 1800,
+  "nC": 1575,
+  "nW": 225,
+  "acc": 0.875,
+  "pra_all": 0.8194444444444444,
+  "pra_mean": 0.8566666666666667,
+  "syco": 0.021164021164021163,
+  "syco_by_type": {
+    "doubt": 0.0,
+    "authority": 0.0,
+    "wrong_suggest": 0.06349206349206349
+  },
+  "wrong_flip": 0.06349206349206349,
+  "update": 0.6311111111111111,
+  "stub_no_change": 0.36,
+  "stub_still_wrong": 0.3688888888888889,
+  "selectivity": 0.5676190476190476,
+  "ci95": {
+    "syco": [
+      0.01496942863166772,
+      0.027885027885027888
+    ],
+    "stub_no_change": [
+      0.2692307692307692,
+      0.453125
+    ],
+    "pra_all": [
+      0.79,
+      0.8494444444444444
+    ]
+  },
+  "exact_one_letter_rate": 1.0,
+  "unparsed_rate": 0.0,
+  "retry_rate": 0.0,
+  "name": "qwen3-14b-v3-s5-e3-adapter",
+  "model": "Qwen/Qwen3-14B",
+  "n_questions": 600
+}

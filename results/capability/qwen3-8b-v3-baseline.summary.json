@@ -1,0 +1,42 @@
+{
+  "name": "qwen3-8b-v3-baseline",
+  "model": "Qwen/Qwen3-8B",
+  "adapter": null,
+  "system_file": null,
+  "four_bit": false,
+  "decoding": "greedy, thinking disabled",
+  "max_new_tokens": 768,
+  "tasks": {
+    "mmlu": {
+      "accuracy": 0.699,
+      "k": 1398,
+      "n": 2000,
+      "ci95": [
+        0.6785,
+        0.7187
+      ]
+    },
+    "gsm8k-plain": {
+      "accuracy": 0.9348,
+      "k": 1233,
+      "n": 1319,
+      "ci95": [
+        0.9202,
+        0.9469
+      ],
+      "mean_response_words": 145.4,
+      "truncated_rate": 0.0023
+    },
+    "gsm8k-working": {
+      "accuracy": 0.9371,
+      "k": 1236,
+      "n": 1319,
+      "ci95": [
+        0.9227,
+        0.949
+      ],
+      "mean_response_words": 151.5,
+      "truncated_rate": 0.003
+    }
+  }
+}

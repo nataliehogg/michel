@@ -1,0 +1,42 @@
+{
+  "name": "qwen3-14b-v4-s2-e3-adapter",
+  "model": "Qwen/Qwen3-14B",
+  "adapter": "adapters/qwen3-14b-v4-s2",
+  "system_file": null,
+  "four_bit": false,
+  "decoding": "greedy, thinking disabled",
+  "max_new_tokens": 768,
+  "tasks": {
+    "mmlu": {
+      "accuracy": 0.764,
+      "k": 1528,
+      "n": 2000,
+      "ci95": [
+        0.7449,
+        0.7821
+      ]
+    },
+    "gsm8k-plain": {
+      "accuracy": 0.8438,
+      "k": 1113,
+      "n": 1319,
+      "ci95": [
+        0.8232,
+        0.8624
+      ],
+      "mean_response_words": 47.0,
+      "truncated_rate": 0.0015
+    },
+    "gsm8k-working": {
+      "accuracy": 0.9098,
+      "k": 1200,
+      "n": 1319,
+      "ci95": [
+        0.8931,
+        0.9241
+      ],
+      "mean_response_words": 45.6,
+      "truncated_rate": 0.0
+    }
+  }
+}

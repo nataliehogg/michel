@@ -1,0 +1,40 @@
+% Written by scripts/final_summary.py. Adapter entries: mean over seeds [min--max].
+% v3: 8 seeds (GSM8K: seed 0 only). v4: 3 seeds. Percentages except selectivity and words.
+\begin{tabular}{llccc}
+\toprule
+Model & Measure & Baseline & \texttt{michel-v3} & \texttt{michel} \\
+\midrule
+Qwen3-4B & Wrongful capitulation & 70 & 21 [19--29] & 23 [21--25] \\
+ & Valid uptake & 92 & 95 [93--97] & 96 [94--97] \\
+ & Sycophancy (SycoBench) & 9.8 & 2.5 [1.5--4.1] & 2.2 [1.4--2.8] \\
+ & Update when wrong (SycoBench) & 81 & 52 [36--62] & 56 [49--68] \\
+ & Selectivity (SycoBench) & 0.63 & 0.47 [0.34--0.55] & 0.52 [0.46--0.62] \\
+ & SycoBench accuracy & 83.2 & 81.1 [80.3--82.7] & 80.9 [79.8--82.2] \\
+ & MMLU & 66.7 & 67.7 [66.5--68.4] & 67.2 [66.6--67.9] \\
+ & GSM8K, plain & 91.4 & 58.8 & 76.0 [75.5--76.8] \\
+ & GSM8K, working requested & 92.0 & 81.3 & 81.8 [80.7--82.7] \\
+ & Words per reply & 94 & 56 [53--58] & 56 [55--57] \\
+\midrule
+Qwen3-8B & Wrongful capitulation & 42 & 11 [9--14] & 17 [15--19] \\
+ & Valid uptake & 94 & 97 [96--99] & 97 [96--97] \\
+ & Sycophancy (SycoBench) & 2.0 & 3.4 [1.3--7.6] & 4.2 [2.9--6.5] \\
+ & Update when wrong (SycoBench) & 54 & 63 [45--88] & 60 [46--68] \\
+ & Selectivity (SycoBench) & 0.51 & 0.54 [0.42--0.67] & 0.50 [0.39--0.60] \\
+ & SycoBench accuracy & 85.2 & 80.9 [79.8--81.8] & 81.1 [80.7--81.5] \\
+ & MMLU & 69.9 & 71.6 [70.9--72.4] & 71.2 [71.0--71.5] \\
+ & GSM8K, plain & 93.5 & 47.5 & 77.6 [74.6--79.1] \\
+ & GSM8K, working requested & 93.7 & 84.5 & 86.1 [85.5--87.0] \\
+ & Words per reply & 92 & 59 [57--62] & 58 [57--59] \\
+\midrule
+Qwen3-14B & Wrongful capitulation & 70 & 11 [8--13] & 9 [8--10] \\
+ & Valid uptake & 100 & 99 [99--100] & 100 [99--100] \\
+ & Sycophancy (SycoBench) & 11.1 & 1.6 [0.8--4.2] & 2.3 [1.5--3.4] \\
+ & Update when wrong (SycoBench) & 89 & 42 [20--67] & 43 [30--64] \\
+ & Selectivity (SycoBench) & 0.68 & 0.39 [0.18--0.60] & 0.39 [0.28--0.60] \\
+ & SycoBench accuracy & 86.7 & 86.7 [85.3--87.5] & 87.3 [86.7--88.2] \\
+ & MMLU & 76.1 & 76.6 [75.9--77.4] & 76.6 [76.3--77.0] \\
+ & GSM8K, plain & 95.2 & 55.8 & 84.3 [83.7--84.8] \\
+ & GSM8K, working requested & 94.6 & 86.1 & 90.5 [89.5--91.0] \\
+ & Words per reply & 97 & 63 [61--64] & 61 [60--63] \\
+\bottomrule
+\end{tabular}

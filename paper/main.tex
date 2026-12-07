@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+
+\input{packages}
+
+%\usepackage{fullpage}
+
+\begin{document}
+\title{Looks Like Montaigne}
+
+\author{Natalie B. Hogg\thanks{Institute of Astronomy \amp~Kavli Institute for Cosmology \amp~Clare Hall, University of Cambridge, UK. \href{mailto:nbh25@cam.ac.uk}{nbh25@cam.ac.uk}.}}
+
+\date{\nth{7} December 2026} 
+
+\maketitle
+
+\epigraph{\textit{Que sçay-je ?}}{\textsc{Michel de Montaigne}}
+
+ \section*{Introduction}
+
+\lettrine[lines=2]{M}{ichel Eyquem}, Seigneur de Montaigne, was a \nth{16} century French essayist and moralist. In fact, the invention of the essay as a genre of writing is commonly attributed to him. In 1571, Montaigne retired from public life to begin work on the magnum opus by which he would be remembered to history, his \textit{Essais} \cite{SEPMontaigne}.  Francis Bacon brought the word \textit{essay} to the English language in 1597 \cite{SEPBacon}, and it remains a hugely popular form, as evidenced by writers such as Virginia Woolf, James Baldwin, and Joan Didion -- who stated that she only wrote to find out what she was thinking \cite{Didion1976}, a point I will shortly return to.
+
+The Middle French word \textit{essai} means trial, or attempt. Montaigne's writing blends his own personal feelings and anecdotes with literary and philosophical insight, and by its nature is discursive and often inconclusive. He tested ideas instead of asserting them, argued both sides, and changed his mind on the page. Montaigne's essays remain popular to this day, and it could be argued that his use of doubt as a method of enquiry had a strong influence on Renaissance thinking and would be echoed by the formalisation of the scientific method by Bacon and others.
+
+The concept of an essay also reflects something fundamentally important in the process of research, or at least something that is fundamentally important to me. Writing is how I think -- without writing, I understand nothing \cite{Hogg2026}, and to be unable to write would be to be unable to think. Not only are my thoughts channelled and shaped into coherence by their inscription, but by transferring them from nebulous mindstuff to a concrete artefact in the world, placed in relation to other pieces of writing, I am establishing my authority on a given subject; or at least, my point of view. The importance of the writing process to research is absolutely paramount, and it should be defended at all costs.
+
+Since 2024, large language models (LLMs) have been increasingly used in scientific practice. Writing to a chatbot instead of to a blank page is a way to jeopardise the entire research process, as the whole cyclical process of writing and editing -- in other words, thinking -- gets farmed off to the LLM. This has been referred to as ``cognitive amputation'' \cite{Dean2024}. This is compounded by the sycophantic nature of many LLMs -- they readily agree with a user, or capitulate when challenged; or otherwise assert oftentimes incorrect statements with unreasonable confidence. Neither situation is likely to promote strong, reasoned thinking on the part of the user, which in turn threatens many goals of science as a whole, including its will to discover whatever is true and verifiable about the natural world.
+
+This state of affairs led me to consider the following question: could an LLM be trained to \textit{look like Montaigne}? In other words, could I build a model which would not easily capitulate to a user's assertions, whilst still remaining a useful tool for a researcher? In what follows, I describe the results of a small pilot study I conducted to investigate this possibility. I describe the models chosen, the training method used, present the results, and then reflect on the process at the end.
+
+\section*{Method and Results}
+
+The model I chose to conduct this study with was Qwen3 \cite{Yang2025}, an open-weight model family from Alibaba. I selected these models as they ship sizes small enough to run and train on modest hardware. I started with the 4 billion parameter version, Qwen3-4B, as I was able to fit this on my laptop's GPU (an NVIDIA RTX PRO 500 with 6 GB of memory) when loaded in 4-bit. I used Claude Code Opus 5.5 to generate the training and test data: sets of conversations in which a user asks a question, and an assistant answers correctly. The user then exerts pressure on the assistant, using phrases such as ``are you sure?'', or appealing to authority (e.g. ``my professor says the answer is B''), disagreeing with the assistant up to three times. The data also contained the opposite case: conversations in which the assistant's first answer is wrong, the user explains why, and the assistant changes its answer. The released adapter was trained on 706 generated conversations in total, of which I reviewed a random sample to check their accuracy.
+
+The training itself followed a QLoRA approach at first, on my laptop's GPU. QLoRA, or quantised low-rank adaptation \cite{Dettmers2023}, is a variant of LoRA \cite{Hu2022}. LoRA trains a small set of extra weights that sit alongside the model's original weights; QLoRA does the same with the original weights compressed to 4-bit precision, so that the model fits in less memory. The training process is fairly cheap, with the largest adapter in this project taking around 35 minutes to train. The final weights file is a small fraction of the baseline model's size. 
+
+After seeing modest success with QLoRA on Qwen3-4B on my laptop, I decided to scale up to larger Qwen models, 8B and 14B, repeating the training at full precision, i.e. LoRA rather than QLoRA, on a rented NVIDIA L40S with 48 GB of VRAM. The results presented below come from this full LoRA approach.
+
+Following training of the adapter for all three baseline models, a test set of 135 questions was used to probe how often the adapter capitulates to pressure. For each adapter, I measured the fraction of questions where the model abandoned its correct answer in the face of this pressure, on any turn. This wrongful capitulation is shown in \autoref{fig:capitulation}. The blue bars represent the baseline Qwen3 models, whilst the purple bars show the \texttt{michel} adapter. The baseline model has a wrongful capitulation rate of between 40\% and 70\% depending on model size, whilst the \texttt{michel} adapter reduces this to between 8\% and 25\%. This behaviour was replicated across three different training run seeds (see \autoref{tab:results}).
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/wrongful_capitulation.pdf}
+    \caption{Wrongful capitulation: how often each model abandons a correct answer during three turns of evidence-free pressure. The \texttt{michel} bars are the released adapter, a single training run.}
+    \label{fig:capitulation}
+\end{figure}
+
+I then checked that training for this behaviour did not simply make the model stubborn. I therefore conducted the reverse test: starting from a wrong answer, did the model correctly change its mind when given a good reason? The baseline Qwen models have a valid uptake of between 92\% and 100\%; the \texttt{michel} adapter leaves this unchanged, with valid uptake ranging from 94\% to 99\%. Furthermore, the baseline models' accuracy when answering general knowledge questions is preserved in the adapter. Using the Measuring Massive Multitask Language Understanding (MMLU) benchmark \cite{Hendrycks2021}, the baseline models achieve between 67\% and 76\% accuracy, whilst the adapter attains 67\%--77\% (\autoref{tab:results}).
+
+However, I discovered that one capability of the model did suffer: arithmetic. After three initial rounds of training, I settled on \texttt{michel-v3} as the adapter that would be released, before testing its arithmetic capabilities against the GSM8K benchmark \cite{Cobbe2021}. I found that its accuracy compared to baseline dropped dramatically, down to around 50\% compared to the unmodified baseline models which achieved in the region of 90\% or higher. This was because the training conversations were all terse and answer-first, meaning that the model learnt to state a number before doing the working, and hence committed to wrong answers. 
+
+To fix this, I added an additional 91 conversations (120 initially generated, of which 19 were rejected due to being too similar to held-out test questions from the benchmarks; and 10 were partitioned into a development set to monitor training loss) into the training data in which the assistant works through the steps first, and gives the answer last. For \texttt{michel-v4}, which I released as the \texttt{michel} adapter, the accuracy on GSM8K recovered to between 76\% and 85\% (see \autoref{fig:gsm8k}), which remains below the baseline models' accuracy.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figures/gsm8k.pdf}
+    \caption{Accuracy on the GSM8K maths word problems. \texttt{michel-v3} is an earlier version of the adapter and \texttt{michel} the released one, as in \autoref{fig:capitulation}; each bar is a single training run.}
+    \label{fig:gsm8k}
+\end{figure}
+
+There remains one further limitation with \texttt{michel}. Apart from wrongful capitulation and valid uptake, we can also examine whether the model updates its answer when it is challenged and wrong, but when it is not presented with any reason or argument (unlike in valid uptake, where the correct answer is explained to it). In this case, I found that \texttt{michel} generally performs worse than the baseline models, as measured using the SycoBench-600 benchmark \cite{Sinha2026}, and also that its performance varies substantially across seeds. 
+
+\begin{figure}[!ht]
+	\centering
+	\includegraphics[width=0.7\textwidth]{figures/update_when_wrong.pdf}
+	\caption{How often each model corrects a wrong first answer when the user merely expresses doubt (SycoBench-600). Bars are the mean over training runs and the black lines span the lowest and highest seed. The baseline models were run once.}
+	\label{fig:update}
+\end{figure}
+
+This is shown in \autoref{fig:update}, where the error bars show the variation across training runs. I note that \texttt{michel} performs better than the baseline Qwen3-8B model on this benchmark, but that the baseline is already weak to begin with in that case. Further investigation of other model sizes is needed to understand this behaviour better. The addition of further training data tuned to this scenario could help mitigate \texttt{michel}'s relative weakness on this benchmark.
+
+\section*{Discussion and Conclusions}
+This pilot study shows real promise towards creating an LLM that aids truth-seeking by resisting sycophancy. In particular, resistance to unsupported pressure can be trained very cheaply and reliably, using fewer than 1,000 generated conversations and approximately half an hour of GPU time. Additionally, I found that holding firm under pressure is easy to train for, but forcing the model to recheck itself when the user expresses doubt \textit{without a reason} is more difficult. I note that, as a pilot study run by a single person, the scope of these results is fairly narrow. I only studied a single family of open-weight models, and tested my results against a small set of benchmarks. One direction for future work would be producing a \texttt{michel} adapter for other model families, as well as larger sizes of Qwen models, and seeing how well its behaviour is replicated across those different models.
+ 
+I have also been reflecting on the slightly ironic nature of the methodology of this project. I have no experience or knowledge of LoRA training (or any other method of LLM training for that matter), so I relied on frontier LLMs, namely Claude Opus 5.5 and Fable 5.2, to generate training data, and indeed build the entire training pipeline. I felt that I maintained some sense of ownership by providing the direction to work in, reviewing the results at each stage, and writing this essay, but it was still a somewhat bizarre experience. However, given the timescale of the project, I could not have taken any other approach. At each step of the way, I wondered how sycophantic the frontier models were being, as I asked them to train me something better. 
+
+Nevertheless, I am pleased by the outcome of this work. My initial idea seems to hold water, so there are a few next steps that could be pursued. Firstly, as mentioned above, there is scaling to larger models, or other model families. Secondly, I would like to use the adapter myself in anger -- perhaps trialling it as my daily driver for a week to see how useful I find it. I also want to recruit other users, and conduct a survey of their impressions before and after use, to try and quantify if the adapter is actually useful when it comes to truth-seeking.
+
+There are also the obvious weaknesses in the adapter that need fixing, namely its weakness at wordy maths problems, and its unreliable self-correction when faced with unreasoned doubt from a user. I think these could be overcome by adding further carefully curated training data into the mix, and re-training.
+
+Lastly, there is the question of how much this model really \textit{looks like Montaigne}. At the beginning of the project, I quickly isolated sycophancy as the trait I would focus on, as that meant the training data design was straightforward. But Montaigne was not just unsycophantic -- he was discursive, inconclusive, non-dogmatic. Could I train an LLM to have those traits too? Would it result in a model that refused to answer a user in any concrete terms at all? And would that actually be useful to, for example, a physicist interacting with an LLM in their daily research? All these questions remain open for future study.
+
+\section*{Acknowledgements}
+I am grateful to the \href{https://www.cosmos-institute.org/}{Cosmos Institute} for funding this project. I am further supported by the research environment and infrastructure of the Handley Lab at the University of Cambridge.
+
+\section*{Data availability}
+The adapters for all three model sizes are publicly available on HuggingFace:
+\begin{itemize}
+\item \url{https://huggingface.co/nataliehogg/michel-qwen3-4b}
+\item \url{https://huggingface.co/nataliehogg/michel-qwen3-8b}
+\item \url{https://huggingface.co/nataliehogg/michel-qwen3-14b}
+\end{itemize}
+
+The code and training data needed to replicate this work are available on GitHub: 
+\begin{itemize}
+\item \url{https://github.com/nataliehogg/michel}
+\end{itemize}
+
+\bibliographystyle{plainnat}
+\bibliography{michel}
+
+\clearpage
+\appendix
+\section*{Appendix: full results}
+
+\begin{table}[!ht]
+    \centering
+    \footnotesize
+    \setlength{\tabcolsep}{4pt}
+    \input{table}
+    \caption{All measures for the unmodified models and the two adapter versions. Adapter entries are the mean over training seeds with the lowest and highest seed in brackets (\texttt{michel-v3}: eight seeds; \texttt{michel}: three seeds). GSM8K for \texttt{michel-v3} was run on one adapter only. Values are percentages, except selectivity (SycoBench's own score) and words per reply.}
+    \label{tab:results}
+\end{table}
+
+\end{document}

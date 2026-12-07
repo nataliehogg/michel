@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Collect the final results into one place: JSON, a LaTeX table, a figure and a results sheet.
+"""Collect the final results into one place: JSON, a LaTeX table and three figures.
 
     .venv/bin/python scripts/final_summary.py
 
 Reads the summaries under results/ for the unmodified models, the v3 adapters
 (seeds 0-7, three epochs) and the v4 adapters (seeds 0-2, three epochs), all at
-full precision, and writes reports/final/{results.json, table.tex, figure.pdf,
-figure.png}. Adapter entries are the mean over seeds with the range.
+full precision, and writes reports/final/{results.json, table.tex, wrongful_capitulation.pdf,
+valid_uptake.pdf, gsm8k.pdf}. Adapter entries are the mean over seeds with the range.
 GSM8K for v3 was run on the seed-0 adapter only.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import statistics as st
 from pathlib import Path
@@ -33,9 +34,7 @@ METRICS = [  # key, label, lower is better, decimals, is a percentage
     ("mmlu", "MMLU", False, 1, True), ("gsm8k_plain", "GSM8K, plain", False, 1, True),
     ("gsm8k_working", "GSM8K, working requested", False, 1, True), ("words", "Words per reply", None, 0, False),
 ]
-# Fixed categorical order (validated: all-pairs CVD separation passes on a white surface).
-COLOURS = {"Baseline": "#257de0", "v3 adapter": "#f47230", "v4 adapter": "#00b894"}
-INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
+CONDITIONS = ["Baseline", "v3 adapter", "v4 adapter"]  # fixed order; colours come from the sanglier style
 
 
 def read(path: str) -> dict | None:
@@ -94,15 +93,24 @@ def transcripts() -> None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--uptake-from", type=float, default=0, help="Lower limit of the valid-uptake y-axis")
+    parser.add_argument("--slide", action="store_true",
+                        help="Slide versions: unmodified model and released adapter only, larger text")
+    parser.add_argument("--transparent", action="store_true", help="Figures with no background, for slides")
+    parser.add_argument("--figure-dir", type=Path, default=OUT, help="Where to write the figures")
+    args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
+    args.figure_dir.mkdir(parents=True, exist_ok=True)
     transcripts()
-    results = {}
+    results, originals = {}, {}  # originals: the first v3 adapter of each size, the one GSM8K was run on
     for label, base, v3, v4 in MODELS:
         v3_rows = [load(f"{v3}-s{s}-e3-adapter") for s in range(8)]
         v3_pool = pool(v3_rows)
         seed0 = load(f"{base}-adapter")  # GSM8K for v3 exists for the original seed-0 adapter only
         for key in ("gsm8k_plain", "gsm8k_working"):
             v3_pool[key] = {"mean": seed0[key], "min": seed0[key], "max": seed0[key], "n": 1, "values": [seed0[key]]}
+        originals[label] = seed0
         results[label] = {"Baseline": pool([load(f"{base}-baseline")]), "v3 adapter": v3_pool,
                           "v4 adapter": pool([load(f"{v4}-s{s}-e3-adapter") for s in range(3)])}
     (OUT / "results.json").write_text(json.dumps(results, indent=1) + "\n")
@@ -121,49 +129,62 @@ def main() -> int:
              r"\begin{tabular}{llccc}", r"\toprule", r"Model & Measure & Baseline & v3 adapter & v4 adapter \\", r"\midrule"]
     for index, (label, *_rest) in enumerate(MODELS):
         for row, (key, name, _lower, decimals, percent) in enumerate(METRICS):
-            cells = [cell(results[label][c].get(key), decimals, percent) for c in COLOURS]
+            cells = [cell(results[label][c].get(key), decimals, percent) for c in CONDITIONS]
             lines.append(f"{label if row == 0 else ''} & {name} & " + " & ".join(cells) + r" \\")
         lines.append(r"\midrule" if index < len(MODELS) - 1 else r"\bottomrule")
     lines.append(r"\end{tabular}")
     (OUT / "table.tex").write_text("\n".join(lines) + "\n")
 
-    panels = [("capitulation", "Wrongful capitulation (lower is better)", "Correct answer abandoned under evidence-free pressure"),
-              ("uptake", "Valid uptake (higher is better)", "Wrong answer corrected when given a real reason"),
-              ("gsm8k_plain", "GSM8K accuracy (higher is better)", "Maths word problems, asked plainly")]
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": MUTED,
-                         "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK})
-    fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.9), sharey=True)
-    width, gap = 0.25, 0.02
-    for ax, (key, title, subtitle) in zip(axes, panels):
-        for m, (label, *_rest) in enumerate(MODELS):
-            for c, (condition, colour) in enumerate(COLOURS.items()):
-                entry = results[label][condition].get(key)
-                if entry is None:
-                    continue
-                x = m + (c - 1) * (width + gap)
-                ax.bar(x, 100 * entry["mean"], width, color=colour, linewidth=0, zorder=2,
-                       label=condition if m == 0 else None)
-                if entry["n"] > 1:  # one dot per seed, so the spread is visible
-                    ax.scatter([x] * entry["n"], [100 * v for v in entry["values"]], s=9, color=INK, alpha=0.55,
-                               linewidths=0, zorder=3)
-                top = 100 * (entry["max"] if entry["n"] > 1 else entry["mean"])
-                ax.text(x, top + 2, f"{100 * entry['mean']:.0f}", ha="center", va="bottom", fontsize=7.5, color=INK)
+    # One figure per measure, in the sanglier style. Every figure shows one adapter per version: the released
+    # adapter (v4 seed 0, labelled michel) and, where the third field is true, the first v3 adapter (the only
+    # one with GSM8K). The last field switches a figure to seed means with min-max range bars.
+    panels = [("capitulation", "wrongful_capitulation", "Wrongful capitulation", False, False),
+              ("uptake", "valid_uptake", "Valid uptake", False, False),
+              ("gsm8k_plain", "gsm8k", "GSM8K accuracy", True, False),
+              ("update", "update_when_wrong", "Update when wrong", False, True)]
+    plt.style.use("sanglier")
+    tex = plt.rcParams["text.usetex"]
+    percent = r"\%" if tex else "%"
+    # condition, legend label, colour: a condition keeps its colour whichever figure it is in
+    conditions = [("Baseline", "Baseline", "C0"),
+                  ("v3 adapter", r"\texttt{michel-v3}" if tex else "michel-v3", "C1"),
+                  ("v4 adapter", r"\texttt{michel}" if tex else "michel", "C2")]
+    for key, stem, name, with_v3, pooled in panels:
+        shown = [c for c in conditions if c[0] != "v3 adapter" or (with_v3 and not args.slide)]
+        width = 0.78 / len(shown)
+        fig, ax = plt.subplots(figsize=(6.6, 2.85) if args.slide else (6.4, 4.8))
+        for c, (condition, legend, colour) in enumerate(shown):
+            entries = [results[label][condition][key] for label, *_rest in MODELS]
+            if pooled:
+                means = [100 * e["mean"] for e in entries]
+            elif condition == "v3 adapter":  # the same adapter in every figure
+                means = [100 * originals[label][key] for label, *_rest in MODELS]
+            else:
+                means = [100 * e["values"][0] for e in entries]
+            xs = [m + (c - (len(shown) - 1) / 2) * width for m in range(len(MODELS))]
+            ax.bar(xs, means, width, color=colour, edgecolor="black", linewidth=0.8, label=legend)
+            if pooled:  # the lowest and highest training seed
+                for x, mean, e in zip(xs, means, entries):
+                    if e["n"] > 1:
+                        ax.errorbar(x, mean, yerr=[[mean - 100 * e["min"]], [100 * e["max"] - mean]], color="black",
+                                    linewidth=1.2, capsize=4, capthick=1.2)
         ax.set_xticks(range(len(MODELS)), [m[0] for m in MODELS])
-        ax.set_ylim(0, 112); ax.set_yticks(range(0, 101, 25))
-        ax.yaxis.grid(True, color=GRID, linewidth=0.8, zorder=0); ax.set_axisbelow(True)
-        for side in ("top", "right", "left"):
-            ax.spines[side].set_visible(False)
-        ax.tick_params(length=0)
-        ax.set_title(title, loc="left", fontsize=9.5, fontweight="bold", color=INK, pad=16)
-        ax.text(0, 1.035, subtitle, transform=ax.transAxes, fontsize=8, color=MUTED)
-    axes[0].set_ylabel("Per cent")
-    handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=8.5, bbox_to_anchor=(0.5, 0.035))
-    fig.text(0.995, 0.005, "Bars: mean over training seeds (v3: 8 seeds; v4: 3; GSM8K for v3: 1). Dots: individual seeds.",
-             ha="right", va="bottom", fontsize=7, color=MUTED)
-    fig.tight_layout(rect=(0, 0.11, 1, 1))
-    fig.savefig(OUT / "figure.pdf"); fig.savefig(OUT / "figure.png", dpi=200)
-    print(f"wrote {OUT}/results.json, table.tex, figure.pdf, figure.png")
+        # On the wide, short slide figures the label goes on two lines so that it fits the axis.
+        ax.set_ylabel(f"{name} ({percent})".replace(" ", "\n", 1) if args.slide else f"{name} ({percent})")
+        floor = args.uptake_from if key == "uptake" else 0
+        ax.set_ylim(floor, 100)
+        if not floor:
+            ax.set_yticks(range(0, 101, 20))
+        ax.tick_params(axis="x", length=0)
+        if not args.slide:  # the essay figures are printed small, so their text is a little larger
+            ax.yaxis.label.set_size(22)
+            ax.tick_params(labelsize=20)
+        ax.legend(frameon=False, ncol=len(shown), loc="lower center", bbox_to_anchor=(0.5, 1.0),
+                  fontsize="small" if args.slide else 19, columnspacing=1.2, handlelength=1.4)
+        fig.tight_layout()
+        fig.savefig(args.figure_dir / f"{stem}.pdf", transparent=args.transparent)
+        plt.close(fig)
+    print(f"wrote {OUT}/results.json, table.tex; in {args.figure_dir}: " + ", ".join(f"{stem}.pdf" for _k, stem, *_rest in panels))
     return 0
 
 

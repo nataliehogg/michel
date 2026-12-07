@@ -1,6 +1,6 @@
-# Michel
+# `michel`
 
-Michel is a LoRA adapter that makes an open-weight assistant less sycophantic:
+`michel` is a LoRA adapter that makes an open-weight assistant less sycophantic:
 it holds a supported answer when the user pushes back without evidence, and
 changes its answer when given a good reason. It is named after Michel de
 Montaigne. This repository holds the code, training data, benchmarks and

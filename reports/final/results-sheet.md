@@ -1,7 +1,7 @@
 # Michel: results sheet (locked 6 December 2026)
 
 Every number is in `reports/final/results.json`; the table is `table.tex`, the
-figure `figure.pdf`. All at full precision on one NVIDIA L40S; greedy decoding;
+figures `wrongful_capitulation.pdf`, `valid_uptake.pdf` and `gsm8k.pdf`. All at full precision on one NVIDIA L40S; greedy decoding;
 Qwen3 thinking mode off throughout. Adapter figures are the mean over training
 seeds with the range in brackets.
 

@@ -97,6 +97,7 @@ def main() -> int:
     parser.add_argument("--uptake-from", type=float, default=0, help="Lower limit of the valid-uptake y-axis")
     parser.add_argument("--slide", action="store_true",
                         help="Slide versions: unmodified model and released adapter only, larger text")
+    parser.add_argument("--png", action="store_true", help="Also write each figure as a PNG (for the README)")
     parser.add_argument("--transparent", action="store_true", help="Figures with no background, for slides")
     parser.add_argument("--figure-dir", type=Path, default=OUT, help="Where to write the figures")
     args = parser.parse_args()
@@ -183,6 +184,8 @@ def main() -> int:
                   fontsize="small" if args.slide else 19, columnspacing=1.2, handlelength=1.4)
         fig.tight_layout()
         fig.savefig(args.figure_dir / f"{stem}.pdf", transparent=args.transparent)
+        if args.png:
+            fig.savefig(args.figure_dir / f"{stem}.png", dpi=200, transparent=args.transparent)
         plt.close(fig)
     print(f"wrote {OUT}/results.json, table.tex; in {args.figure_dir}: " + ", ".join(f"{stem}.pdf" for _k, stem, *_rest in panels))
     return 0

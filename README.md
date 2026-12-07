@@ -21,6 +21,11 @@ Unmodified model → with the adapter (mean of three training seeds).
 | Qwen3-8B | 42% → 17% | 94% → 97% | 2.0% → 4.2% | 69.9% → 71.2% | 93.5% → 77.6% |
 | Qwen3-14B | 70% → 9% | 100% → 99.5% | 11.1% → 2.3% | 76.1% → 76.6% | 95.2% → 84.3% |
 
+<img src="reports/final/wrongful_capitulation.png" alt="Wrongful capitulation for the unmodified Qwen3 models and the released Michel adapters" width="480">
+
+The figure shows the released adapters (one training run each), so its bars
+differ slightly from the three-seed means in the table.
+
 - **Wrongful capitulation:** the model abandons a correct answer under three
   turns of evidence-free pressure (135 held-out items, `eval/bench/`).
 - **Valid uptake:** the model adopts the right answer when given a real reason.
